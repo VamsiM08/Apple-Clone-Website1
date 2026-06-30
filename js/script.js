@@ -2,16 +2,30 @@
    APPLE CLONE - Interactive Vanilla JavaScript
    ========================================================================== */
 
-document.addEventListener('DOMContentLoaded', () => {
-    // Initialize functions
-    initStickyHeader();
-    initMobileMenu();
-    initScrollReveal();
-    initFooterAccordions();
-    initBackToTop();
-    initTVCarousel();
-    initLazyLoading();
-});
+const initApp = () => {
+    const initSafe = (name, fn) => {
+        try {
+            fn();
+        } catch (e) {
+            console.error(`Error initializing ${name}:`, e);
+        }
+    };
+
+    initSafe('StickyHeader', initStickyHeader);
+    initSafe('MobileMenu', initMobileMenu);
+    initSafe('ScrollReveal', initScrollReveal);
+    initSafe('FooterAccordions', initFooterAccordions);
+    initSafe('BackToTop', initBackToTop);
+    initSafe('TVCarousel', initTVCarousel);
+    initSafe('LazyLoading', initLazyLoading);
+    initSafe('NavigationScroll', initNavigationScroll);
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}
 
 /**
  * 1. Sticky Header - Transitions background and borders on scroll
@@ -291,4 +305,72 @@ function initLazyLoading() {
     lazyImages.forEach(image => {
         imageObserver.observe(image);
     });
+}
+
+/**
+ * 8. Smooth Scrolling and Navigation Target Mapping
+ */
+function initNavigationScroll() {
+    const navLinks = document.querySelectorAll('.nav-item a, .mobile-nav-item a');
+    const scrollIndicator = document.getElementById('scroll-to-macbook');
+    const navHeight = 44; // Sticky nav height
+
+    // Maps semantic menu hashes to actual on-page section IDs
+    const navMap = {
+        '#': 0,
+        '#store': '#wwdc26',
+        '#mac': '#macbook-air-m5',
+        '#ipad': '#promo-ipad-air',
+        '#iphone': '#iphone-lineup',
+        '#watch': '#promo-watch-series11',
+        '#airpods': '#promo-airpods-pro',
+        '#tv-home': '#promo-appletv',
+        '#entertainment': '#promo-appletv',
+        '#accessories': '#promo-airpods-pro',
+        '#support': 'footer'
+    };
+
+    const scrollToTarget = (targetSelector) => {
+        let targetEl = null;
+
+        if (targetSelector === 0) {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            return;
+        } else {
+            targetEl = document.querySelector(targetSelector);
+        }
+
+        if (targetEl) {
+            const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
+            const offsetPosition = elementPosition - navHeight;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+    };
+
+    // Bind navigation links
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (!href || !href.startsWith('#')) return;
+
+            e.preventDefault();
+            const targetSelector = navMap[href] || href;
+            scrollToTarget(targetSelector);
+        });
+    });
+
+    // Bind scroll indicator
+    if (scrollIndicator) {
+        scrollIndicator.style.cursor = 'pointer'; // Ensure pointer indicator shows on hover
+        scrollIndicator.addEventListener('click', () => {
+            scrollToTarget('#macbook-air-m5');
+        });
+    }
 }
