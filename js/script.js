@@ -336,10 +336,7 @@ function initNavigationScroll() {
         let targetEl = null;
 
         if (targetSelector === 0) {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
-            });
+            window.scrollTo(0, 0);
             return;
         } else {
             targetEl = document.querySelector(targetSelector);
@@ -351,10 +348,7 @@ function initNavigationScroll() {
             const offsetPosition = elementPosition - navHeight;
             console.log("scrollToTarget: elementPosition =", elementPosition, "offsetPosition =", offsetPosition, "scrollY =", window.scrollY);
 
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
+            window.scrollTo(0, offsetPosition);
         }
     };
 
