@@ -74,6 +74,11 @@
         max-height: 48%;
     }
     
+    #macbook-air-m5 .bg-image,
+    #iphone-lineup .bg-image {
+        height: 50%;
+    }
+    
     .hero-subtitle {
         font-size: 20px;
         line-height: 1.2;
@@ -239,5 +244,10 @@
     #wwdc26 .bg-image {
         max-height: 42%;
         bottom: 0;
+    }
+    
+    #macbook-air-m5 .bg-image,
+    #iphone-lineup .bg-image {
+        height: 45%;
     }
 }

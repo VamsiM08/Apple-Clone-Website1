@@ -975,8 +975,19 @@ main {
 }
 
 /* Align laptop and devices to the bottom of the section to keep text legible on light space */
+#macbook-air-m5 .bg-image-wrapper,
+#iphone-lineup .bg-image-wrapper {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background-color: #000000;
+}
+
 #macbook-air-m5 .bg-image,
 #iphone-lineup .bg-image {
+    height: 60%;
+    width: auto;
+    object-fit: contain;
     object-position: bottom center;
 }
 
