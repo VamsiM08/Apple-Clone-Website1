@@ -311,6 +311,7 @@ function initLazyLoading() {
  * 8. Smooth Scrolling and Navigation Target Mapping
  */
 function initNavigationScroll() {
+    console.log("initNavigationScroll: initialized");
     const navLinks = document.querySelectorAll('.nav-item a, .mobile-nav-item a');
     const scrollIndicator = document.getElementById('scroll-to-macbook');
     const navHeight = 44; // Sticky nav height
@@ -331,6 +332,7 @@ function initNavigationScroll() {
     };
 
     const scrollToTarget = (targetSelector) => {
+        console.log("scrollToTarget: scrolling to", targetSelector);
         let targetEl = null;
 
         if (targetSelector === 0) {
@@ -343,9 +345,11 @@ function initNavigationScroll() {
             targetEl = document.querySelector(targetSelector);
         }
 
+        console.log("scrollToTarget: found targetEl", targetEl);
         if (targetEl) {
             const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
             const offsetPosition = elementPosition - navHeight;
+            console.log("scrollToTarget: elementPosition =", elementPosition, "offsetPosition =", offsetPosition, "scrollY =", window.scrollY);
 
             window.scrollTo({
                 top: offsetPosition,
@@ -355,9 +359,11 @@ function initNavigationScroll() {
     };
 
     // Bind navigation links
+    console.log("initNavigationScroll: binding links count =", navLinks.length);
     navLinks.forEach(link => {
         link.addEventListener('click', (e) => {
             const href = link.getAttribute('href');
+            console.log("initNavigationScroll: clicked link href =", href);
             if (!href || !href.startsWith('#')) return;
 
             e.preventDefault();
@@ -370,6 +376,7 @@ function initNavigationScroll() {
     if (scrollIndicator) {
         scrollIndicator.style.cursor = 'pointer'; // Ensure pointer indicator shows on hover
         scrollIndicator.addEventListener('click', () => {
+            console.log("initNavigationScroll: clicked scrollIndicator");
             scrollToTarget('#macbook-air-m5');
         });
     }
